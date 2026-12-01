@@ -16,7 +16,7 @@ from common import cast_dir, copy_engine, episode_meta, load_config  # noqa: E40
 SKELETON = {
     "tail": 1.2,
     "lines": [
-        {"text": "Hook: the most gripping sentence of this part, first.", "emotion": 0.7, "gap": 0.35},
+        {"text": "Hook: the title's contradiction, said and explained in this first sentence (why it is not what it seems).", "emotion": 0.7, "gap": 0.35},
         {"text": "A character's own line, said by the narrator and mimed on screen.", "emotion": 0.85, "mime": "<character id>", "gap": 0.4},
     ],
 }

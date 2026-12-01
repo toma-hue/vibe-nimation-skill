@@ -50,9 +50,11 @@ Then, in this order, and do not skip any of it:
 ## 2 · Plan the shorts
 Follow `reference/ANALYSIS.md` → "Planning". Cover the **whole episode's relevant story, in order**, as a continuous
 series of shorts; cut filler, keep everything that matters for the lore. Target **60–90 s** per short; longer only when
-the content needs it, never over **3:00** (YouTube's Shorts limit) — split into two parts instead. Every short: a hook in
-the first 2 s, one clear arc, an ending that pulls to the next short. Write `<work>/plan.json` + `plan.md`: number,
-working title, episode time range(s) covered, beats, characters, mood, estimated length (+ why if > 90 s),
+the content needs it, never over **3:00** (YouTube's Shorts limit) — split into two parts instead. Every short: the
+**winning opener** (`reference/ANALYSIS.md` → "Winning opener": frame 0 a close-up on a main character's face, the first
+sentence is the title's contradiction and why, the strange thing the title promises seen by 3 s), one clear arc, an
+ending that pulls to the next short. Write `<work>/plan.json` + `plan.md`: number,
+working title, episode time range(s) covered, beats, characters, `open_face`, `hook`, `strange_3s`, mood, estimated length (+ why if > 90 s),
 viral score 1–10 with the reason.
 **Every short scored below 7 gets the drama boost** (`reference/ANALYSIS.md` → "Drama boost"): open on the strongest
 moment of its part (in media res, then back to the start), name the stakes, stronger lines, emotion, shots, FX, music
@@ -111,11 +113,13 @@ change it. **Do not voice or animate anything until they say yes.** Apply their 
    words, present tense, punchy, dramatic, ~150–160 words per minute; hook first; characters' key lines are said by
    the narrator with `"mime": "<id>"` so the character mouths them (short, only the lines that matter, a few per short);
    `emotion` 0.4 calm → 1.0 shouting. **Cold open:** line 0 is the hook and is heard from the very first frame — no
-   intro, no lead-in, no "In this episode…". A boosted short (score < 7) follows its boost plan from the plan.
+   intro, no lead-in, no "In this episode…". Line 0 states the **title's contradiction and why** (plan `hook`), and the
+   strange thing the title promises is named or seen by 3 s. A boosted short (score < 7) follows its boost plan from the plan.
 3. `python SKILL/scripts/vn.py voice "<short>"` → narration + word timings. Lines that don't match the script after 4
    takes are flagged: rephrase them and re-voice with `--only 3,7`. Read `data/words.txt` for timings.
 4. **Shots** — rewrite `src/shots.js` (the copied file is a complete working example: study it). One shot per beat
-   (~2–5 s), cut on the narration (`T.L(i) - 0.15`), camera always moving, mix wide / medium / close-up / extreme
+   (~2–5 s), cut on the narration; **S01 is a `closeUp` / `extremeCloseUp` on the plan's `open_face`** and the strange
+   thing (`strange_3s`) is on screen before 3.0 s; the wide of the place comes after (`T.L(i) - 0.15`), camera always moving, mix wide / medium / close-up / extreme
    close-up / over-the-shoulder, expression changes and FX land on words (`T.w('word', T.L(i))`), mimed lines use
    `talk: T.talk(id, t)`. Every scene uses its **location module** from `src/sets/` (step 3b), not a generic set, and
    the series' props from `src/props.js`. **Frame with the shot helpers** (`wide`, `medium`, `closeUp`,
@@ -124,13 +128,13 @@ change it. **Do not voice or animate anything until they say yes.** Apply their 
    music mood: `reference/SHOTS.md`.
 5. `python SKILL/scripts/vn.py build "<short>" --preview` → music (if missing), mix, error + **framing check** (text:
    any character, face or marked prop off the 9:16 frame or under the captions, per shot), `review/all.jpg`.
-   Fix every framing warning first (it costs no image). An `OPENING` warning (frame 0 dark, first word late) you fix
+   Fix every framing warning first (it costs no image). An `OPENING` warning (frame 0 dark or not a face close-up, first word late) you fix
    yourself and re-check — never mention it to the user. Then **open `review/all.jpg` once** and check every shot
    against `reference/STYLE.md` → "Check". For fixes, don't rebuild and reopen the whole sheet: re-capture only the
    2–3 changed moments, `node tools/capture.mjs frames review/f "12.3,40.1"` (or `sheet review/fix.jpg "12.3,40.1"`)
    inside the short folder, and run `node tools/capture.mjs check S04,S05` for the changed shots.
 6. `python SKILL/scripts/vn.py build "<short>"` → `renders/short_share.mp4` (~1.5–3 min per minute of video with 4 workers).
-   Look at 3–4 frames of the final file (ffmpeg `-ss`), especially the hook and the climax.
+   Look at 3–4 frames of the final file (ffmpeg `-ss`): 0.0 s (face close-up?), ~2.5 s (the strange thing seen?) and the climax.
 7. Fill `post.json` (`reference/POSTING.md`: title, description, hashtags, score, reason, covers), then
    `python SKILL/scripts/vn.py deliver "<short>"` → the .mp4 and .txt land in the episode folder.
 After each short, tell the user in one line what was delivered. Continue with the next without asking.
@@ -147,6 +151,10 @@ Offer precise changes ("short 3 slower", "Maya's jacket is green") and re-render
 - **Every short opens cold:** frame 0 is the full picture of S01 and the first line starts at once. Never a fade from
   black, a black frame, bars coming in or a silent lead-in at the start (voice.py forces no lead-in, the music starts at
   full level, the engine ignores `fade()` in the first second). The fade to black at the **end** stays.
+- **Winning opener on every short, every series** (ANALYSIS.md → "Winning opener"): frame 0 a close-up on a main
+  character's face (no wide first shot) · the first sentence is the title's contradiction and why · whatever the title
+  promises (the monster, "no face", the lie…) shows something strange in the first 3 s, never only at the end.
+  Check it on the final file: frames at 0.0, 1.5 and 3.0 s.
 - Captions: the current default style (white, black outline, the spoken word in yellow, pop-in) is the user's approved
   look — keep it unless they ask.
 - Never put the episode's own audio, music, footage or frames into a short. Everything on screen is drawn in code;

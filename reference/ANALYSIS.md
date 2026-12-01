@@ -27,15 +27,33 @@ not enough, pull a 1 fps clip sheet (`--clip`) or full stills (`--frames`) for t
   beat appears in some short; filler is cut or reduced to a narrator half-sentence.
 - **60–90 s** each (≈150–230 narrated words). Longer only to avoid cutting needed content, max 3:00 — otherwise split.
   A 40-minute episode usually gives ~8–15 shorts.
-- Each short: **hook** (the most gripping line or image of that part, first — a question, a threat, a reveal, an
-  in-media-res moment), **one arc**, an **ending that pulls** (unanswered question, cliffhanger, reaction shot).
+- Each short: **hook** built by the **Winning opener** template below (face close-up, the title's contradiction as the
+  first sentence, the promised strange thing by 3 s), **one arc**, an **ending that pulls** (unanswered question,
+  cliffhanger, reaction shot).
 - Short 01 also orients a new viewer in one sentence (who, where); later shorts can open with "Last time…" only if
   needed in a few words.
 - The narrator may reorder within a short for the hook (flash-forward), but the shorts as a series stay in order.
 
+## Winning opener (every short, every series)
+The first 3 seconds decide the view. Plan the **title and the opener together**, in `plan.json`, for every short
+(boosted or not), whatever the series:
+1. **Frame 0 = close-up on a main character's face** — the one the part is about (in Stranger Things e.g. Joyce,
+   Eleven, Mike, Hopper, the Demogorgon; in any other show, its leads / its monster). Never a wide or establishing shot
+   first; the place is shown after the face. A minor extra is not a main character.
+2. **First sentence = the title's contradiction.** The title promises a contradiction or a mystery; line 0 states it and
+   says why. Title "That's Not Her Son" → line 0 says why it isn't him ("Joyce looks at the body they pulled from the
+   quarry — and she knows it isn't Will."). Never a first line that doesn't touch the title.
+3. **Pay the promise in the first 3 s.** Whatever the title promises (a monster, "no face", a lie, a power, a body),
+   show something of it — strange, wrong, unsettling — by 3.0 s: a glimpse, a silhouette, a reflection, the reaction
+   to it, the clue. Never hold it for the end. The full reveal can come later; the first sign cannot.
+Same events, nothing invented: pick a title whose contradiction the part really contains, and a face and a strange
+image that are really in it. Write them in plan.json: `title`, `open_face` (character id), `hook` (line 0, the
+contradiction), `strange_3s` (what is shown by 3 s).
+
 ## Drama boost (every short scored < 7)
 A quiet part still has to stop the scroll. Re-plan it, without changing what happens or what it means:
-1. **Open in media res** — the first line and shot are the most tense / surprising moment of this part; then go back to
+1. **Open in media res** — the first line and shot are the most tense / surprising moment of this part (still a face
+   close-up, still the title's contradiction — Winning opener); then go back to
    its start and tell it up to that moment again, in full.
 2. **Stakes out loud** — what can be lost, who is in danger, what someone is hiding; a ticking clock if the scene has one.
 3. **Sharper writing** — short punches, contrast ("He smiles. He's lying."), one rhetorical question at the turn, the
@@ -53,7 +71,8 @@ plan.json:
 {"series": "…", "label": "S01E01", "shorts": [
   {"n": 1, "title": "working title", "covers": ["00:00–03:40", "05:10–06:00"], "beats": ["B01", "B02", "B04"],
    "characters": ["mike", "will"], "mood": "mystery", "est_seconds": 75, "why_long": "",
-   "hook": "first line idea", "ending": "cliffhanger idea", "score": 8, "score_reason": "…",
+   "open_face": "joyce", "hook": "line 0 = the title's contradiction and why",
+   "strange_3s": "what strange thing is seen by 3 s", "ending": "cliffhanger idea", "score": 8, "score_reason": "…",
    "boost": null}]}
 ```
 A boosted short: `"boost": {"score_before": 5, "open": "the peak it opens on (episode time)", "changes": "stakes line,

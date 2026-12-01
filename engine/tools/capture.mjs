@@ -184,8 +184,12 @@ try {
       const op = [];
       if (l0 < 18 || l0 < l1 * 0.45) op.push(`frame 0 is dark (brightness ${l0.toFixed(0)} vs ${l1.toFixed(0)} at 1.2 s): S01 must open on the full picture — no fade, black or bars coming in`);
       if (w0 != null && w0 > 0.15) op.push(`the first word starts at ${w0.toFixed(2)} s: re-run vn.py voice (no lead-in) and cut S01 on line 0`);
+      // winning opener: frame 0 is a close-up on a main character's face (no wide establishing shot first)
+      const faceH = async (f) => Math.max(0, ...(await w.evalv(`OP.probe(${f})`)).items.filter((x) => x.kind === 'character').map((x) => x.face[3] - x.face[1]));
+      const fh0 = await faceH(0), fh1 = await faceH(Math.round(FPS * 0.5));
+      if (Math.max(fh0, fh1) < 300) op.push(`frame 0 is not a face close-up (largest face ${Math.round(Math.max(fh0, fh1))} px, close-up ≥ 300): S01 must be closeUp / extremeCloseUp on a main character — no wide or medium opening`);
       if (op.length) { console.log('OPENING (fix it yourself before showing anything):'); op.forEach((x) => console.log('  ⚠ ' + x)); }
-      else console.log(`opening ok: cold open on the picture, first word at ${(w0 ?? 0).toFixed(2)} s`);
+      else console.log(`opening ok: cold open on a face close-up, first word at ${(w0 ?? 0).toFixed(2)} s`);
     }
     const errs = await w.evalv('OP.errors()'); if (errs.length) { console.log('SCENE ERRORS:'); errs.forEach((e) => console.log(' ', e.id, e.msg, '\n', (e.stack || '').split('\n').slice(0, 4).join('\n'))); exit = 2; }
     if (w.logs.length) console.log('PAGE LOGS:\n ' + [...new Set(w.logs)].slice(0, 30).join('\n '));

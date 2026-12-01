@@ -7,6 +7,9 @@ The engine copy in every short is self-contained: `index.html` (player), `src/ma
 - English, narrator's voice, **present tense, second-hand retelling**: "Mike runs. Behind him, the lights die one by one."
 - **Cold open: line 0 is the hook and plays from frame 0** — no intro, no setup, no "Today…" / "In this episode…".
   It is the most gripping thing of this part: a threat, a reveal, a character's strongest line (mimed), a question.
+- **Winning opener** (ANALYSIS.md): line 0 = **the title's contradiction and why**. Title "That's Not Her Son" → "Joyce
+  stares at the body from the quarry. Everyone says it's Will. She knows it isn't." Title "The Man With No Face" →
+  line 0 or 1 names the faceless thing, and it is on screen by 3 s. Never a first line unrelated to the title.
 - Hook first. Short sentences, one idea each; every sentence is a possible cut. ~150–160 words per minute.
 - Write for the ear: numbers and dates as spoken ("nineteen eighty-three"), no abbreviations, no symbols.
 - Character lines: the narrator says them, with `"mime": "<id>"` → the character mouths them (`T.talk`). Use the line
@@ -37,6 +40,10 @@ export function buildShots(T) { const S = []; … S.cues = cues; S.music = { moo
 ```
 **Timing** — `T.L(i)` start of script line i · `T.E(i)` end · `T.w('word', T.L(i))` start of a word in/after line i ·
 `T.talk(id, t)` mouth for mimed lines · `T.mouthAt(t)` · `T.CH.<id>` a spec · `T.dur`.
+**Winning opener** — S01 is a `closeUp` / `extremeCloseUp` on a main character's face (plan `open_face`), never a wide
+or medium: the face first, the place after. The strange thing the title promises (plan `strange_3s`) is on screen before
+3.0 s — in S01 (behind / reflected / in the face's reaction) or in S02 cut by ~2 s; a glimpse, silhouette or detail is
+enough, the full reveal can wait. `check` prints `OPENING` if frame 0 has no face ≥ close-up size.
 **Cold open** — S01 starts at 0 and is the full picture on frame 0: camera already moving, no `fade` / black / `bars`
 easing in at the start (the engine ignores `fade()` in the first second anyway). `fade` is for the END (and inner
 flashbacks). `check` prints `OPENING` if frame 0 is dark or the first word is late — fix it, don't report it.
@@ -126,7 +133,10 @@ moods tension sad epic mystery action hopeful horror calm romantic comedy (scrip
   `motes`/`speedLines` low k, heartbeat/steps cues.
 - **Two-shot dialogue**: two characters medium, `turn` toward each other, alternate close-ups on the line changes.
 - **Flashback/memory**: `voidBg` or a set with `finish: {tint: 'rgba(200,160,90,0.35)'}`, slow push, `fade` in/out (never as the opening).
-- **In-media-res open** (boosted shorts): S01–S02 the peak (close, loud, FX), then a `whoosh` + flash or a hard cut to
+- **Winning opener** (every short): S01 face close-up, slow push-in, expression changing on the contradiction's key
+  word; the strange thing in by 3 s — e.g. a dark silhouette behind the character (`pulse`, fog), lights flickering on
+  the face, a reflection, or a 0.4–0.8 s insert of the thing then back to the face; a `hit`/`riser` cue on it.
+- **In-media-res open** (boosted shorts): S01–S02 the peak (face close-up first, loud, FX), then a `whoosh` + flash or a hard cut to
   the start of the story with a short time tag in the narration ("Five minutes earlier."); the peak comes back later in
   full, so the viewer stays for it.
 - **Danger/monster** (don't show gore): silhouettes (a character spec all dark colours), `pulse`, lightning, fog, a scream

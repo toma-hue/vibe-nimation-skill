@@ -17,13 +17,14 @@ export function buildShots(T) {
   const A = T.CH.alex, M = T.CH.maya;
   const TIME = 'dusk';
 
-  // S01 — wide: Alex walks onto the roof; slow pan + push-in, 6 parallax planes
-  S.push({ id: 'S01', start: 0, note: 'wide roof, Alex walks in', draw(c, lt, sh, t) {
-    const cam = camAt(lt, [[0, { x: -80, zoom: 1.0 }], [sh.dur, { x: 50, zoom: 1.12 }]]);
-    const walk = clamp(lt / (sh.dur * 0.8)), f = wide(A, { x: lerp(180, 520, ease.out(walk)), floor: 1712 });
-    scene(c, cam, [...sky(TIME), ...city(TIME), rooftop(TIME),
-      L(0.85, (c) => drawCharacter(c, A, f.x, f.y, f.s, { t, pose: walk < 1 ? walkPose(lt * 1.6) : mixPose(walkPose(0), 'pockets', clamp((lt - sh.dur * 0.8) * 3)), turn: walk < 1 ? 0.85 : 0.2, expr: 'tired' })),
-      motes(), railing(TIME)], t);
+  // S01 — the winning opener: a CLOSE-UP on a main character's face from frame 0 (never a wide establishing shot first);
+  // camera already pushing in, the hook line plays at once. The place is shown after the face (S02 on).
+  S.push({ id: 'S01', start: 0, note: 'close-up Alex, tired → suspicious (hook)', draw(c, lt, sh, t) {
+    const cam = camAt(lt, [[0, { x: -30, zoom: 1.0 }], [sh.dur, { x: 10, zoom: 1.1 }]]);
+    const f = closeUp(A);
+    scene(c, cam, [...sky(TIME), ...city(TIME, { blur: 6 }),
+      L(1, (c) => drawCharacter(c, A, f.x, f.y, f.s, { t, turn: 0.2, expr: exprAt(lt, [[0, 'tired'], [sh.dur * 0.6, 'suspicious']]) })),
+      motes()], t);
   } });
   q(0, 'wind', { end: 99, gain: 0.5 });
 
