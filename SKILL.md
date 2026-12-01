@@ -114,7 +114,8 @@ change it. **Do not voice or animate anything until they say yes.** Apply their 
    the narrator with `"mime": "<id>"` so the character mouths them (short, only the lines that matter, a few per short);
    `emotion` 0.4 calm → 1.0 shouting. **Cold open:** line 0 is the hook and is heard from the very first frame — no
    intro, no lead-in, no "In this episode…". Line 0 states the **title's contradiction and why** (plan `hook`), and the
-   strange thing the title promises is named or seen by 3 s. A boosted short (score < 7) follows its boost plan from the plan.
+   strange thing the title promises is said and seen by 3 s — write it as `"promise": {"words": […], "show": "…"}` in
+   script.json (SHOTS.md → "Script"); the build checks both against the narration's word timings and the frames. A boosted short (score < 7) follows its boost plan from the plan.
 3. `python SKILL/scripts/vn.py voice "<short>"` → narration + word timings. Lines that don't match the script after 4
    takes are flagged: rephrase them and re-voice with `--only 3,7`. Read `data/words.txt` for timings.
 4. **Shots** — rewrite `src/shots.js` (the copied file is a complete working example: study it). One shot per beat

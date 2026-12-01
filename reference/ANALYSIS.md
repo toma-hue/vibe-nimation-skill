@@ -48,7 +48,8 @@ The first 3 seconds decide the view. Plan the **title and the opener together**,
    to it, the clue. Never hold it for the end. The full reveal can come later; the first sign cannot.
 Same events, nothing invented: pick a title whose contradiction the part really contains, and a face and a strange
 image that are really in it. Write them in plan.json: `title`, `open_face` (character id), `hook` (line 0, the
-contradiction), `strange_3s` (what is shown by 3 s).
+contradiction), `strange_3s` (what is shown by 3 s). The script turns `strange_3s` into `script.json` → `promise`
+(the words said by 3 s + the thing on screen by 3 s), which the build checks automatically.
 
 ## Drama boost (every short scored < 7)
 A quiet part still has to stop the scroll. Re-plan it, without changing what happens or what it means:

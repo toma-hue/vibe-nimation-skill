@@ -24,8 +24,12 @@ The engine copy in every short is self-contained: `index.html` (player), `src/ma
   on the key lines; longer `gap` (0.5–0.9) before the reveals; one character line as a mimed punch; end on the hardest
   cliffhanger the part allows. Never invent an event, a line someone didn't say or a different outcome.
 
+- **`promise`** (required): what the title promises, from the plan's `strange_3s` — `words`: the word(s) the narrator
+  must say by 3.0 s (prefixes match: "face" matches "faceless"), `show`: the character name or `mark()` name that must be
+  on screen by 3.0 s. `check` reads data/words.json and the frames and prints `OPENING` if either comes late.
+
 ```json
-{"tail": 1.2, "lines": [
+{"tail": 1.2, "promise": {"words": ["son", "will"], "show": "Joyce Byers"}, "lines": [
   {"text": "Three boys. One bike ride home. Only two make it.", "emotion": 0.7, "gap": 0.45},
   {"text": "Will, don't go out there!", "emotion": 0.9, "mime": "mike", "gap": 0.35}]}
 ```
@@ -43,7 +47,9 @@ export function buildShots(T) { const S = []; … S.cues = cues; S.music = { moo
 **Winning opener** — S01 is a `closeUp` / `extremeCloseUp` on a main character's face (plan `open_face`), never a wide
 or medium: the face first, the place after. The strange thing the title promises (plan `strange_3s`) is on screen before
 3.0 s — in S01 (behind / reflected / in the face's reaction) or in S02 cut by ~2 s; a glimpse, silhouette or detail is
-enough, the full reveal can wait. `check` prints `OPENING` if frame 0 has no face ≥ close-up size.
+enough, the full reveal can wait. `check` prints `OPENING` if frame 0 has no face ≥ close-up size, if a `promise` word
+is first said after 3.0 s, or if the `promise.show` character / marked prop is not in the frame by 3.0 s (a prop counts
+only with `mark(c, '<same name>', …)`).
 **Cold open** — S01 starts at 0 and is the full picture on frame 0: camera already moving, no `fade` / black / `bars`
 easing in at the start (the engine ignores `fade()` in the first second anyway). `fade` is for the END (and inner
 flashbacks). `check` prints `OPENING` if frame 0 is dark or the first word is late — fix it, don't report it.
