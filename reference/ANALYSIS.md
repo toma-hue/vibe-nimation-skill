@@ -27,8 +27,8 @@ not enough, pull a 1 fps clip sheet (`--clip`) or full stills (`--frames`) for t
   beat appears in some short; filler is cut or reduced to a narrator half-sentence.
 - **60–90 s** each (≈150–230 narrated words). Longer only to avoid cutting needed content, max 3:00 — otherwise split.
   A 40-minute episode usually gives ~8–15 shorts.
-- Each short: **hook** built by the **Winning opener** template below (face close-up, the title's contradiction as the
-  first sentence, the promised strange thing by 3 s), **one arc**, an **ending that pulls** (unanswered question,
+- Each short: **hook** built by the **Winning opener** template below (face close-up, the title's action explained as the
+  first sentence, what the title is about on screen by 3 s), **one arc**, an **ending that pulls** (unanswered question,
   cliffhanger, reaction shot).
 - Short 01 also orients a new viewer in one sentence (who, where); later shorts can open with "Last time…" only if
   needed in a few words.
@@ -40,21 +40,24 @@ The first 3 seconds decide the view. Plan the **title and the opener together**,
 1. **Frame 0 = close-up on a main character's face** — the one the part is about (in Stranger Things e.g. Joyce,
    Eleven, Mike, Hopper, the Demogorgon; in any other show, its leads / its monster). Never a wide or establishing shot
    first; the place is shown after the face. A minor extra is not a main character.
-2. **First sentence = the title's contradiction.** The title promises a contradiction or a mystery; line 0 states it and
-   says why. Title "That's Not Her Son" → line 0 says why it isn't him ("Joyce looks at the body they pulled from the
-   quarry — and she knows it isn't Will."). Never a first line that doesn't touch the title.
-3. **Pay the promise in the first 3 s.** Whatever the title promises (a monster, "no face", a lie, a power, a body),
-   show something of it — strange, wrong, unsettling — by 3.0 s: a glimpse, a silhouette, a reflection, the reaction
-   to it, the clue. Never hold it for the end. The full reveal can come later; the first sign cannot.
-Same events, nothing invented: pick a title whose contradiction the part really contains, and a face and a strange
-image that are really in it. Write them in plan.json: `title`, `open_face` (character id), `hook` (line 0, the
-contradiction), `strange_3s` (what is shown by 3 s). The script turns `strange_3s` into `script.json` → `promise`
-(the words said by 3 s + the thing on screen by 3 s), which the build checks automatically.
+2. **The title's action is explained FIRST.** The title says something happens (a contradiction, an act, a mystery);
+   the first sentence the narrator says is that action, in the title's own words, and why / how. Nothing comes before
+   it — no setting the scene, no "it's a cold night in Hawkins", no backstory first; the context comes after, the
+   explanation of the title never late. Title "That's Not Her Son" → line 0: "They pull a body from the quarry — but
+   Joyce knows it's not her son." Title "She Broke The Door With Her Mind" → line 0 is Eleven breaking the door, and why.
+   Keep line 0 short: said by ~4 s.
+3. **Show what the title is about in the first 3 s.** Whatever the title is about (a monster, "no face", a body, a
+   power), something of it is on screen by 3.0 s — strange, wrong, unsettling: a glimpse, a silhouette, a reflection,
+   an insert, the clue. Never held for the end; the full reveal can come later, the first sign cannot.
+Same events, nothing invented: pick a title whose action the part really contains, and a face and an image that are
+really in it. Write them in plan.json: `title`, `open_face` (character id), `hook` (line 0 = the title's action
+explained), `strange_3s` (what is shown by 3 s). The script copies `title` into `script.json` and `strange_3s` into
+`show`; the build checks line 0 against the title and the frames of the first 3 s automatically.
 
 ## Drama boost (every short scored < 7)
 A quiet part still has to stop the scroll. Re-plan it, without changing what happens or what it means:
 1. **Open in media res** — the first line and shot are the most tense / surprising moment of this part (still a face
-   close-up, still the title's contradiction — Winning opener); then go back to
+   close-up, and it must be the title's action — Winning opener); then go back to
    its start and tell it up to that moment again, in full.
 2. **Stakes out loud** — what can be lost, who is in danger, what someone is hiding; a ticking clock if the scene has one.
 3. **Sharper writing** — short punches, contrast ("He smiles. He's lying."), one rhetorical question at the turn, the
@@ -72,7 +75,7 @@ plan.json:
 {"series": "…", "label": "S01E01", "shorts": [
   {"n": 1, "title": "working title", "covers": ["00:00–03:40", "05:10–06:00"], "beats": ["B01", "B02", "B04"],
    "characters": ["mike", "will"], "mood": "mystery", "est_seconds": 75, "why_long": "",
-   "open_face": "joyce", "hook": "line 0 = the title's contradiction and why",
+   "open_face": "joyce", "hook": "line 0 = the title's action, explained",
    "strange_3s": "what strange thing is seen by 3 s", "ending": "cliffhanger idea", "score": 8, "score_reason": "…",
    "boost": null}]}
 ```

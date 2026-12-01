@@ -17,6 +17,11 @@ def main():
     post = json.loads((P / 'post.json').read_text(encoding='utf-8'))
     missing = [k for k in ('title', 'description', 'hashtags', 'score') if not post.get(k)]
     if missing: sys.exit(f'post.json is missing: {", ".join(missing)}')
+    try: st = json.loads((P / 'script.json').read_text(encoding='utf-8')).get('title', '')
+    except (OSError, ValueError): st = ''
+    if st and st.strip().lower() != post['title'].strip().lower():
+        sys.exit(f'post.json title "{post["title"]}" differs from script.json title "{st}": line 0 explains the script title — '
+                 'use the same title (or rewrite line 0, re-voice and rebuild)')
     src = P / 'renders' / 'short_share.mp4'
     if not src.exists(): sys.exit('no renders/short_share.mp4: run vn.py build first')
     out = episode_out_dir(meta, cfg); out.mkdir(parents=True, exist_ok=True)

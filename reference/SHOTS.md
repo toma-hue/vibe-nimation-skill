@@ -7,9 +7,9 @@ The engine copy in every short is self-contained: `index.html` (player), `src/ma
 - English, narrator's voice, **present tense, second-hand retelling**: "Mike runs. Behind him, the lights die one by one."
 - **Cold open: line 0 is the hook and plays from frame 0** — no intro, no setup, no "Today…" / "In this episode…".
   It is the most gripping thing of this part: a threat, a reveal, a character's strongest line (mimed), a question.
-- **Winning opener** (ANALYSIS.md): line 0 = **the title's contradiction and why**. Title "That's Not Her Son" → "Joyce
-  stares at the body from the quarry. Everyone says it's Will. She knows it isn't." Title "The Man With No Face" →
-  line 0 or 1 names the faceless thing, and it is on screen by 3 s. Never a first line unrelated to the title.
+- **Winning opener** (ANALYSIS.md): line 0 = **the action of the title, explained first**, using the title's words —
+  what happens and why, before any context. Title "That's Not Her Son" → "They pull a body from the quarry — but Joyce
+  knows it's not her son." Not: "It's a quiet night in Hawkins…" then the son at 0:20. Short: done by ~4 s.
 - Hook first. Short sentences, one idea each; every sentence is a possible cut. ~150–160 words per minute.
 - Write for the ear: numbers and dates as spoken ("nineteen eighty-three"), no abbreviations, no symbols.
 - Character lines: the narrator says them, with `"mime": "<id>"` → the character mouths them (`T.talk`). Use the line
@@ -24,13 +24,15 @@ The engine copy in every short is self-contained: `index.html` (player), `src/ma
   on the key lines; longer `gap` (0.5–0.9) before the reveals; one character line as a mimed punch; end on the hardest
   cliffhanger the part allows. Never invent an event, a line someone didn't say or a different outcome.
 
-- **`promise`** (required): what the title promises, from the plan's `strange_3s` — `words`: the word(s) the narrator
-  must say by 3.0 s (prefixes match: "face" matches "faceless"), `show`: the character name or `mark()` name that must be
-  on screen by 3.0 s. `check` reads data/words.json and the frames and prints `OPENING` if either comes late.
+- **`title`** (required): the planned title, the same as post.json. `check` compares line 0 with it and prints
+  `OPENING` when line 0 doesn't contain the title's action (none of its words) or ends after 4.5 s — rewrite line 0,
+  don't game it: the check reads words, you judge the meaning (it prints title → line 0 for you to re-read).
+- **`show`**: the character name or `mark()` name of what the title is about (plan `strange_3s`); `check` prints
+  `OPENING` if it isn't in the frame by 3.0 s.
 
 ```json
-{"tail": 1.2, "promise": {"words": ["son", "will"], "show": "Joyce Byers"}, "lines": [
-  {"text": "Three boys. One bike ride home. Only two make it.", "emotion": 0.7, "gap": 0.45},
+{"tail": 1.2, "title": "Only Two Boys Make It Home", "show": "Will Byers", "lines": [
+  {"text": "Three boys ride home. Only two make it.", "emotion": 0.7, "gap": 0.45},
   {"text": "Will, don't go out there!", "emotion": 0.9, "mime": "mike", "gap": 0.35}]}
 ```
 
@@ -45,11 +47,11 @@ export function buildShots(T) { const S = []; … S.cues = cues; S.music = { moo
 **Timing** — `T.L(i)` start of script line i · `T.E(i)` end · `T.w('word', T.L(i))` start of a word in/after line i ·
 `T.talk(id, t)` mouth for mimed lines · `T.mouthAt(t)` · `T.CH.<id>` a spec · `T.dur`.
 **Winning opener** — S01 is a `closeUp` / `extremeCloseUp` on a main character's face (plan `open_face`), never a wide
-or medium: the face first, the place after. The strange thing the title promises (plan `strange_3s`) is on screen before
+or medium: the face first, the place after. What the title is about (plan `strange_3s`, script `show`) is on screen before
 3.0 s — in S01 (behind / reflected / in the face's reaction) or in S02 cut by ~2 s; a glimpse, silhouette or detail is
-enough, the full reveal can wait. `check` prints `OPENING` if frame 0 has no face ≥ close-up size, if a `promise` word
-is first said after 3.0 s, or if the `promise.show` character / marked prop is not in the frame by 3.0 s (a prop counts
-only with `mark(c, '<same name>', …)`).
+enough, the full reveal can wait. `check` prints `OPENING` if frame 0 has no face ≥ close-up size, if line 0 doesn't
+carry the title's action or ends after 4.5 s, or if the `show` character / marked prop is not in the frame by 3.0 s (a
+prop counts only with `mark(c, '<same name>', …)`).
 **Cold open** — S01 starts at 0 and is the full picture on frame 0: camera already moving, no `fade` / black / `bars`
 easing in at the start (the engine ignores `fade()` in the first second anyway). `fade` is for the END (and inner
 flashbacks). `check` prints `OPENING` if frame 0 is dark or the first word is late — fix it, don't report it.

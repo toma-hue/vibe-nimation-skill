@@ -15,9 +15,10 @@ from common import cast_dir, copy_engine, episode_meta, load_config  # noqa: E40
 
 SKELETON = {
     "tail": 1.2,
-    "promise": {"words": ["<word(s) of what the title promises>"], "show": "<character name or mark() name of the strange thing>"},
+    "title": "<the planned title, the same as post.json>",
+    "show": "<character name or mark() name of what the title is about — on screen by 3 s>",
     "lines": [
-        {"text": "Hook: the title's contradiction, said and explained in this first sentence (why it is not what it seems).", "emotion": 0.7, "gap": 0.35},
+        {"text": "Line 0: the action of the title, explained first — what the title says happens, and why. Nothing before it.", "emotion": 0.7, "gap": 0.35},
         {"text": "A character's own line, said by the narrator and mimed on screen.", "emotion": 0.85, "mime": "<character id>", "gap": 0.4},
     ],
 }

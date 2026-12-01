@@ -188,29 +188,35 @@ try {
       const faceH = async (f) => Math.max(0, ...(await w.evalv(`OP.probe(${f})`)).items.filter((x) => x.kind === 'character').map((x) => x.face[3] - x.face[1]));
       const fh0 = await faceH(0), fh1 = await faceH(Math.round(FPS * 0.5));
       if (Math.max(fh0, fh1) < 300) op.push(`frame 0 is not a face close-up (largest face ${Math.round(Math.max(fh0, fh1))} px, close-up ≥ 300): S01 must be closeUp / extremeCloseUp on a main character — no wide or medium opening`);
-      // the title's promise, paid by 3 s: script.json "promise": {"words": [...], "show": "<character or mark() name>"}
-      let pr = null; try { pr = JSON.parse(fs.readFileSync(path.join(ROOT, 'script.json'), 'utf8')).promise || null; } catch {}
-      const norm = (x) => String(x).toLowerCase().replace(/[^a-z0-9']/g, '');
-      if (!pr) op.push('script.json has no "promise": {"words": [what the title promises], "show": "<character or marked prop name>"} — add it from the plan\'s strange_3s');
+      // the title's action is explained FIRST: script.json "title" (= the plan / post title) and line 0 says that action
+      // and why, ending early; "show" = the character or mark() name of what the title is about, on screen by 3 s
+      let sj = {}; try { sj = JSON.parse(fs.readFileSync(path.join(ROOT, 'script.json'), 'utf8')); } catch {}
+      const norm = (x) => String(x).toLowerCase().replace(/[’']s\b/g, '').replace(/[^a-z0-9]/g, '');
+      const STOP = new Set('a an the and or but of to in on at by for with from into is are was were be been it its this that these those he she they his her their him them who what why how when where not no never just all one out up so as do does did has have had i you we me my your our'.split(' '));
+      const line0 = sj.lines?.[0]?.text || '';
+      if (!sj.title) op.push('script.json has no "title": put the planned title there (the same as post.json) — line 0 must explain its action first');
       else {
+        const tw = [...new Set(sj.title.split(/\s+/).map(norm).filter((x) => x && !STOP.has(x)))];
+        const lw = line0.split(/\s+/).map(norm).filter(Boolean);
+        const same = (x, y) => x === y || (x.length >= 4 && y.length >= 4 && x.slice(0, 4) === y.slice(0, 4));
+        const got = tw.filter((x) => lw.some((y) => same(x, y)));
+        if (tw.length && got.length < (tw.length >= 4 ? 2 : 1))
+          op.push(`line 0 does not explain the title's action — title "${sj.title}", line 0 "${line0}": the first sentence says what the title says happens (its words: ${tw.join(', ')}) and why; everything else comes after`);
         let ws = []; try { ws = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/words.json'), 'utf8')); } catch {}
-        const keys = (pr.words || []).map(norm).filter(Boolean);
-        if (keys.length && ws.length) {
-          const hit = ws.find((x) => keys.some((k) => norm(x.w).startsWith(k)));
-          if (!hit || hit.s > 3.0) op.push(`the promise is not said by 3 s (${keys.join(' / ')}: ${hit ? 'first at ' + hit.s.toFixed(2) + ' s' : 'never said'}): move it into line 0 or 1`);
+        const e0 = Math.max(0, ...ws.filter((x) => x.line === 0).map((x) => x.e));
+        if (e0 > 4.5) op.push(`line 0 (the title's action) ends at ${e0.toFixed(2)} s: say it in a shorter first sentence, done by ~4 s`);
+      }
+      if (sj.show) {
+        const want = norm(sj.show); let seen = null;
+        const shown = (b, W, H) => { const a = Math.max(0, Math.min(b[2], W) - Math.max(b[0], 0)) * Math.max(0, Math.min(b[3], H) - Math.max(b[1], 0)); return a / Math.max(1, (b[2] - b[0]) * (b[3] - b[1])); };
+        for (let f = 0; f <= Math.round(FPS * 3) && seen == null; f += Math.round(FPS / 4)) {
+          const P = await w.evalv(`OP.probe(${f})`);
+          if (P.items.some((it) => norm(it.name).includes(want) && shown(it.box, P.W, P.H) > 0.15)) seen = f / FPS;
         }
-        if (pr.show) {
-          const want = norm(pr.show); let seen = null;
-          const shown = (b, W, H) => { const a = Math.max(0, Math.min(b[2], W) - Math.max(b[0], 0)) * Math.max(0, Math.min(b[3], H) - Math.max(b[1], 0)); return a / Math.max(1, (b[2] - b[0]) * (b[3] - b[1])); };
-          for (let f = 0; f <= Math.round(FPS * 3) && seen == null; f += Math.round(FPS / 4)) {
-            const P = await w.evalv(`OP.probe(${f})`);
-            if (P.items.some((it) => norm(it.name).includes(want) && shown(it.box, P.W, P.H) > 0.15)) seen = f / FPS;
-          }
-          if (seen == null) op.push(`"${pr.show}" (the title's promise) is not on screen in the first 3 s: show a glimpse (silhouette, reflection, insert) by 3.0 s — a prop needs mark(c, '${pr.show}', …)`);
-        }
+        if (seen == null) op.push(`"${sj.show}" (what the title is about) is not on screen in the first 3 s: show it, or a glimpse of it (silhouette, reflection, insert), by 3.0 s — a prop needs mark(c, '${sj.show}', …)`);
       }
       if (op.length) { console.log('OPENING (fix it yourself before showing anything):'); op.forEach((x) => console.log('  ⚠ ' + x)); }
-      else console.log(`opening ok: face close-up on frame 0, first word at ${(w0 ?? 0).toFixed(2)} s, the promise said and shown by 3 s`);
+      else console.log(`opening ok: face close-up on frame 0, first word at ${(w0 ?? 0).toFixed(2)} s, line 0 explains the title — re-read: "${sj.title}" → "${line0}"`);
     }
     const errs = await w.evalv('OP.errors()'); if (errs.length) { console.log('SCENE ERRORS:'); errs.forEach((e) => console.log(' ', e.id, e.msg, '\n', (e.stack || '').split('\n').slice(0, 4).join('\n'))); exit = 2; }
     if (w.logs.length) console.log('PAGE LOGS:\n ' + [...new Set(w.logs)].slice(0, 30).join('\n '));

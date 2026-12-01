@@ -8,8 +8,8 @@
  "covers": "07:40–10:15 Will's ride home, the shed"}
 ```
 - **title** (≤ 60 characters, English): curiosity or stakes, no spoilers of the twist, no clickbait lies. It is the
-  title planned with the opener: its contradiction is what line 0 says, and what it promises is seen in the first 3 s
-  ("That's Not Her Son", "He Has No Face") — if the short changed, change the title, never leave a promise unpaid.
+  title planned with the opener: the same as script.json `title`: its action is what line 0 explains, and what it is about is seen in the first 3 s
+  ("That's Not Her Son", "He Has No Face") — if the short changed, change the title (both places), never leave it unpaid.
   Patterns: "He Shouldn't Have Opened That Door", "The Moment Everything Changed", "She Knew All Along".
   A boosted short gets the punchiest title of the set: lead with the stakes or the peak it opens on ("Nobody Knows
   She Heard That", "One Lie Away From Losing Everything") — still true to what happens.
